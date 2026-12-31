@@ -17,7 +17,7 @@ LK.cloth=()=>LK._c||(LK._c=LK.tex(1024,1024,(x,w,h)=>{
 LK.rib=r=>LK.tex(32,32,(x,w,h)=>{x.fillStyle='#808080';x.fillRect(0,0,w,h);for(let i=0;i<w;i+=8){x.fillStyle='#fff';x.fillRect(i,0,4,h);x.fillStyle='#000';x.fillRect(i+4,0,4,h)}},r,1);
 LK.demo=()=>{const c=document.createElement('canvas');c.width=2048;c.height=512;const x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';x.fillStyle='#f4f1ea';
  const T=(t,f,px,y)=>{x.font=`900 ${f}px Impact,Arial Black,sans-serif`;x.fillText(t,px,y)};
- T('FTR',190,256,230);x.fillStyle='#ff5a1f';x.fillRect(96,330,320,8);x.fillStyle='#f4f1ea';T('FVCK THE RULES',34,256,380);
+ T('GLRM',190,256,230);x.fillStyle='#ff5a1f';x.fillRect(96,330,320,8);x.fillStyle='#f4f1ea';T('GLORIAM',34,256,380);
  T('LOCKER',130,768,190);T('ROOM',130,768,320);T('F',200,1280,256);T('R',200,1792,256);return c};
 LK.tint=(g,h)=>g.userData.mats.forEach(m=>m.color.set(h));
 LK.garment=(p,img)=>{

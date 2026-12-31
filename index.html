@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Locker Room — FVCK THE RULES</title>
+<title>Locker Room — GLORIAM</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
@@ -41,7 +41,7 @@ body.det #hint,body.det #nx{display:flex}
 @media(prefers-reduced-motion:reduce){#card{transition:none}}
 </style></head><body>
 <canvas id="c"></canvas><div id="ld">Loading showroom…</div>
-<div id="hud">FVCK THE RULES<small>Virtual Store</small></div>
+<div id="hud">GLORIAM<small>Virtual Store</small></div>
 <button id="cb" class="glass">Cart <b id="ct">0</b></button><div id="lab"></div>
 <div id="hint"><span></span><button data-r="0">Depan</button><button data-r="3.1416">Belakang</button><button data-r="1.5708">Kiri</button><button data-r="-1.5708">Kanan</button></div>
 <button id="nx" class="glass" aria-label="Next item">→</button>
@@ -56,8 +56,8 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {build,MK} from './models.js?v=glb1';
 /* ===== Integrasi web utama: Firebase (project fvcktherules-store) + Cloudinary lewat uploadGambar ===== */
 let FB={},FS={};
-try{FB=await import('https://fucktherules.my.id/firebase.js?v=20261030');FS=await import('https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js')}catch(e){console.warn('Firebase gagal dimuat, mode demo',e)}
-const PAY='';/* isi info rekening, mis. 'BCA 123456 a/n FVCK THE RULES' */
+try{FB=await import('https://gloriam.id/firebase.js?v=20261030');FS=await import('https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js')}catch(e){console.warn('Firebase gagal dimuat, mode demo',e)}
+const PAY='';/* isi info rekening, mis. 'BCA 123456 a/n GLORIAM' */
 const $=s=>document.querySelector(s),rp=n=>'Rp '+(+n||0).toLocaleString('id-ID'),PI=Math.PI,num=q=>+(q&&typeof q=='object'?q.qty:q)||0;
 const ZN={hoodie:{a:0,t:'Hoodie'},kaos:{a:-PI/2,t:'Kaos'},aksesoris:{a:PI/2,t:'Aksesoris'}};
 const fwd=a=>new T.Vector3(-Math.sin(a),0,-Math.cos(a)),rgt=a=>new T.Vector3(Math.cos(a),0,-Math.sin(a));
@@ -76,7 +76,7 @@ const steel=new T.MeshStandardMaterial({color:'#c9ccd0',metalness:.9,roughness:.
 for(const k in ZN){const z=ZN[k],g=new T.Group();g.position.copy(z.o);g.rotation.y=z.a;
  const bar=new T.Mesh(new T.CylinderGeometry(.02,.02,7.4,12),steel);bar.rotation.z=PI/2;bar.position.y=1.95;bar.castShadow=true;g.add(bar);
  [-3.6,3.6].forEach(x=>{const r=new T.Mesh(new T.CylinderGeometry(.008,.008,2.45,6),steel);r.position.set(x,3.17,0);g.add(r)});
- const lg=txt('FVCK THE RULES',4.2,.8,170,'#111');lg.position.set(0,3.25,-1.05);g.add(lg);S.add(g)}
+ const lg=txt('GLORIAM',4.2,.8,170,'#111');lg.position.set(0,3.25,-1.05);g.add(lg);S.add(g)}
 const sg=txt('LOCKER ROOM',6,1.2,250,'#111');sg.position.set(0,2.6,5.95);sg.rotation.y=PI;S.add(sg);
 /* ===== Data: produk + aksesoris + stok + produk3d (realtime) ===== */
 const DEMO=[['Hoodie Demo','jaket','hoodie-pullover','#2b2d31'],['Zip Demo','jaket','hoodie-zip','#c4161c'],['Kaos Demo','kaos','lengan-pendek','#f0f0ec'],['Kaos Panjang','kaos','lengan-panjang','#2057b5'],['Topi Demo','aksesoris','topi','#6b4423'],['Tas Demo','aksesoris','tas','#15233f']].map((a,i)=>({id:'d'+i,nama:a[0],harga:249000+i*50000,k:a[1],s:a[2],h:a[3]}));

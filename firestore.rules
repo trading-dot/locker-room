@@ -183,7 +183,7 @@ service cloud.firestore {
     }
 
     // ============================================================
-    // PRODUK 3D (showroom 3d.fucktherules.my.id) - ID dokumen = ID produk/aksesoris
+    // PRODUK 3D (showroom 3d.gloriam.id) - ID dokumen = ID produk/aksesoris
     // ============================================================
     match /produk3d/{id} {
       allow read: if true;
